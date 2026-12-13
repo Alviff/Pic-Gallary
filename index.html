@@ -126,14 +126,14 @@
                 <button data-category="All" class="cat-tab active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition">
                     All <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-white/20" id="count-All">0</span>
                 </button>
-                <button data-category="Nature" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    Nature <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Nature">0</span>
+                <button data-category="SexyBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    SexyBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-SexyBhabhi">0</span>
                 </button>
-                <button data-category="Architecture" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    Architecture <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Architecture">0</span>
+                <button data-category="DeshiBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    DeshiBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-DeshiBhabhi">0</span>
                 </button>
-                <button data-category="Abstract" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    Abstract <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Abstract">0</span>
+                <button data-category="IndianBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    IndianBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-IndianBhabhi">0</span>
                 </button>
             </div>
 
@@ -293,17 +293,17 @@
          */
         function detectCategory(filePath) {
             const lower = filePath.toLowerCase();
-            if (lower.includes('nature') || lower.includes('forest') || lower.includes('mountain') || lower.includes('ocean') || lower.includes('tree')) {
-                return 'Nature';
+            if (lower.includes('sexyBhabhi') || lower.includes('forest') || lower.includes('mountain') || lower.includes('ocean') || lower.includes('tree')) {
+                return 'SexyBhabhi';
             }
-            if (lower.includes('architecture') || lower.includes('building') || lower.includes('city') || lower.includes('bridge') || lower.includes('house')) {
-                return 'Architecture';
+            if (lower.includes('deshiBhabhi') || lower.includes('building') || lower.includes('city') || lower.includes('bridge') || lower.includes('house')) {
+                return 'DeshiBhabhi';
             }
-            if (lower.includes('abstract') || lower.includes('pattern') || lower.includes('gradient') || lower.includes('geometry') || lower.includes('art')) {
-                return 'Abstract';
+            if (lower.includes('indianBhabhi') || lower.includes('pattern') || lower.includes('gradient') || lower.includes('geometry') || lower.includes('art')) {
+                return 'IndianBhabhi';
             }
             // Default fallback category if no keyword matches
-            const fallbacks = ['Nature', 'Architecture', 'Abstract'];
+            const fallbacks = ['SexyBhabhi', 'DeshiBhabhi', 'IndianBhabhi'];
             const hash = filePath.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
             return fallbacks[hash % fallbacks.length];
         }
@@ -486,9 +486,9 @@
 
                 // Category badge color styling
                 let badgeStyle = 'bg-slate-800/90 text-slate-300 border-slate-700';
-                if (img.category === 'Nature') badgeStyle = 'bg-emerald-950/90 text-emerald-300 border-emerald-700/50';
-                if (img.category === 'Architecture') badgeStyle = 'bg-sky-950/90 text-sky-300 border-sky-700/50';
-                if (img.category === 'Abstract') badgeStyle = 'bg-purple-950/90 text-purple-300 border-purple-700/50';
+                if (img.category === 'SexyBhabhi') badgeStyle = 'bg-emerald-950/90 text-emerald-300 border-emerald-700/50';
+                if (img.category === 'DeshiBhabhi') badgeStyle = 'bg-sky-950/90 text-sky-300 border-sky-700/50';
+                if (img.category === 'IndianBhabhi') badgeStyle = 'bg-purple-950/90 text-purple-300 border-purple-700/50';
 
                 card.innerHTML = `
                     <!-- Image Container with Transparent Checkerboard Pattern -->
