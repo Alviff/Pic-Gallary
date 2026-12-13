@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub PNG Gallery & Downloader</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation & Repository Configuration Bar -->
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Brand Title -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">GitHub PNG Vault</h1>
+                            <p class="text-xs text-slate-400">Direct Repository PNG Viewer & Downloader</p>
+                        </div>
+                    </div>
+
+                    <!-- Demo Mode Badge / Toggle -->
+                    <button id="loadDemoBtn" type="button" class="lg:hidden text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-400 border border-slate-700 transition">
+                        Load Demo
+                    </button>
+                </div>
+
+                <!-- GitHub Repo Inputs Form -->
+                <form id="repoForm" class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-2.5 w-full lg:w-auto">
+                    <div class="relative">
+                        <input type="text" id="ghUser" placeholder="GitHub Username" required
+                            class="w-full lg:w-40 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="ghRepo" placeholder="Repository Name" required
+                            class="w-full lg:w-44 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="ghBranch" placeholder="Branch (e.g. main)" value="main"
+                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="ghPath" placeholder="Folder (optional)"
+                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="ghToken" placeholder="Token (optional)" title="Optional GitHub Personal Access Token to increase rate limit from 60 to 5,000 req/hr"
+                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                    </div>
+                    <div class="flex items-center gap-2 sm:col-span-2 lg:col-span-1">
+                        <button type="submit" id="fetchBtn"
+                            class="flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            <span>Fetch PNGs</span>
+                        </button>
+                        <button type="button" id="loadDemoBtnDesktop" title="Load Sample Demo Gallery"
+                            class="hidden lg:inline-flex px-3 py-2 text-sm font-medium rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                            Demo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+                    <!-- Brand Title -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">GitHub PNG Vault</h1>
+                            <p class="text-xs text-slate-400">Direct Repository PNG Viewer & Downloader</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Category Filter Tabs & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <!-- Category Tabs -->
+            <div id="categoryTabs" class="flex flex-wrap items-center gap-2" role="tablist">
+                <button data-category="All" class="cat-tab active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition">
+                    All <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-white/20" id="count-All">0</span>
+                </button>
+                <button data-category="Nature" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    Nature <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Nature">0</span>
+                </button>
+                <button data-category="Architecture" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    Architecture <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Architecture">0</span>
+                </button>
+                <button data-category="Abstract" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                    Abstract <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-Abstract">0</span>
+                </button>
+            </div>
+
+            <!-- Filename Search Input -->
+            <div class="relative w-full sm:w-64">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Filter by filename..."
+                    class="w-full pl-10 pr-4 py-2 text-sm bg-slate-900 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+            </div>
+        </div>
+
+        <!-- Status / Error / Loading Container -->
+        <div id="statusMessage" class="hidden mb-6 p-4 rounded-2xl border text-sm"></div>
+
+        <!-- Loading Skeleton Grid -->
+        <div id="loadingGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
+                <div class="h-56 bg-slate-800"></div>
+                <div class="p-4 space-y-3">
+                    <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                </div>
+            </div>
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
+                <div class="h-56 bg-slate-800"></div>
+                <div class="p-4 space-y-3">
+                    <div class="h-4 bg-slate-800 rounded w-2/3"></div>
+                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                </div>
+            </div>
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden sm:block">
+                <div class="h-56 bg-slate-800"></div>
+                <div class="p-4 space-y-3">
+                    <div class="h-4 bg-slate-800 rounded w-1/2"></div>
+                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                </div>
+            </div>
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden lg:block">
+                <div class="h-56 bg-slate-800"></div>
+                <div class="p-4 space-y-3">
+                    <div class="h-4 bg-slate-800 rounded w-4/5"></div>
+                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Masonry / Grid Gallery -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards dynamically injected via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden py-16 text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-1">No PNG images found</h3>
+            <p class="text-sm text-slate-400 max-w-md mx-auto">No <code class="text-indigo-400">.png</code> files matched the selected category or repository path. Try switching to "All" or check your repository settings.</p>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal Preview -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
+                        Category
+                    </span>
+                    <h3 id="modalFileName" class="text-sm sm:text-base font-semibold text-white truncate">
+                        filename.png
+                    </h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Image Canvas (Checkerboard background for transparent PNGs) -->
+            <div class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950">
+                <img id="modalImage" src="" alt="Preview" class="max-h-[60vh] w-auto object-contain rounded-xl shadow-lg">
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-4 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-400 truncate">
+                    Path: <span id="modalFilePath" class="text-slate-300 font-mono">path/to/file.png</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        Open Raw URL
+                    </a>
+                    <button id="modalDownloadBtn" type="button"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Download PNG</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-xl flex items-center gap-2.5">
+            <span id="toastIcon" class="text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </span>
+            <span id="toastText">Downloading PNG...</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Application State
+         */
+        let allImages = [];
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let currentModalImage = null;
+
+        /**
+         * DOM Elements
+         */
+        const galleryGrid = document.getElementById('galleryGrid');
+        const loadingGrid = document.getElementById('loadingGrid');
+        const emptyState = document.getElementById('emptyState');
+        const statusMessage = document.getElementById('statusMessage');
+        const searchInput = document.getElementById('searchInput');
+        const categoryTabs = document.querySelectorAll('.cat-tab');
+
+        // Lightbox Elements
+        const lightboxModal = document.getElementById('lightboxModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalFileName = document.getElementById('modalFileName');
+        const modalFilePath = document.getElementById('modalFilePath');
+        const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+        const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+        const modalRawLink = document.getElementById('modalRawLink');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        /**
+         * Detect category from file path or filename keywords
+         */
+        function detectCategory(filePath) {
+            const lower = filePath.toLowerCase();
+            if (lower.includes('nature') || lower.includes('forest') || lower.includes('mountain') || lower.includes('ocean') || lower.includes('tree')) {
+                return 'Nature';
+            }
+            if (lower.includes('architecture') || lower.includes('building') || lower.includes('city') || lower.includes('bridge') || lower.includes('house')) {
+                return 'Architecture';
+            }
+            if (lower.includes('abstract') || lower.includes('pattern') || lower.includes('gradient') || lower.includes('geometry') || lower.includes('art')) {
+                return 'Abstract';
+            }
+            // Default fallback category if no keyword matches
+            const fallbacks = ['Nature', 'Architecture', 'Abstract'];
+            const hash = filePath.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            return fallbacks[hash % fallbacks.length];
+        }
+
+        /**
+         * Fetch .png files recursively from a GitHub Repository with caching, PAT support, and fallback
+         */
+        async function fetchGitHubPngs(username, repo, branch = 'main', folderPath = '', token = '') {
+            showLoading(true);
+            hideStatus();
+
+            try {
+                // Clean folderPath (remove leading/trailing slashes)
+                const cleanFolder = folderPath.replace(/^\/+|\/+$/g, '');
+                const cacheKey = `gh_png_cache_${username}_${repo}_${branch}_${cleanFolder}`.toLowerCase();
+
+                // Check localStorage cache (valid for 10 minutes) to avoid redundant API hits
+                const cachedRaw = localStorage.getItem(cacheKey);
+                if (cachedRaw) {
+                    try {
+                        const cached = JSON.parse(cachedRaw);
+                        if (Date.now() - cached.timestamp < 10 * 60 * 1000 && Array.isArray(cached.images)) {
+                            allImages = cached.images;
+                            updateCategoryCounts();
+                            renderGallery();
+                            showLoading(false);
+                            showToast('Loaded from local cache to save API quota');
+                            return;
+                        }
+                    } catch (_) {
+                        localStorage.removeItem(cacheKey);
+                    }
+                }
+
+                const headers = {
+                    'Accept': 'application/vnd.github.v3+json'
+                };
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
+                // Primary: Use Git Trees API with recursive=1 to find all .png files across subfolders
+                const treeUrl = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+                let response = await fetch(treeUrl, { headers });
+
+                // Fallback: If Trees API fails or rate-limits, try Contents API for root/specified folder
+                if (!response.ok && (response.status === 403 || response.status === 429)) {
+                    const contentsPath = cleanFolder ? `/${cleanFolder.split('/').map(encodeURIComponent).join('/')}` : '';
+                    const contentsUrl = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/contents${contentsPath}?ref=${encodeURIComponent(branch)}`;
+                    const fallbackRes = await fetch(contentsUrl, { headers });
+
+                    if (fallbackRes.ok) {
+                        const items = await fallbackRes.json();
+                        if (Array.isArray(items)) {
+                            allImages = items
+                                .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.png'))
+                                .map(item => ({
+                                    name: item.name,
+                                    path: item.path,
+                                    category: detectCategory(item.path),
+                                    url: item.download_url,
+                                    size: item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'PNG'
+                                }));
+
+                            localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), images: allImages }));
+                            updateCategoryCounts();
+                            renderGallery();
+                            return;
+                        }
+                    }
+
+                    // Format exact reset time from GitHub headers if still rate-limited
+                    const resetEpoch = response.headers.get('X-RateLimit-Reset');
+                    let resetMsg = 'Please wait a few minutes';
+                    if (resetEpoch) {
+                        const resetDate = new Date(parseInt(resetEpoch, 10) * 1000);
+                        resetMsg = `Quota resets at <strong>${resetDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>`;
+                    }
+                    throw new Error(`GitHub API unauthenticated rate limit (60 req/hr) reached for your IP. ${resetMsg}, or provide a GitHub Personal Access Token.`);
+                }
+
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error(`Repository "${username}/${repo}" or branch "${branch}" was not found. Make sure the repository is public.`);
+                    } else {
+                        throw new Error(`GitHub API Error (${response.status}): Unable to fetch repository contents.`);
+                    }
+                }
+
+                const data = await response.json();
+
+                if (!data.tree || !Array.isArray(data.tree)) {
+                    throw new Error('Unexpected response structure from GitHub.');
+                }
+
+                // Filter only blob items ending in .png (case-insensitive)
+                const pngItems = data.tree.filter(item => {
+                    if (item.type !== 'blob') return false;
+                    if (!item.path.toLowerCase().endsWith('.png')) return false;
+                    if (cleanFolder && !item.path.startsWith(cleanFolder + '/')) return false;
+                    return true;
+                });
+
+                // Map to gallery item objects using raw.githubusercontent.com
+                allImages = pngItems.map(item => {
+                    const fileName = item.path.split('/').pop();
+                    const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
+                    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${encodedPath}`;
+                    const sizeKb = item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'PNG';
+
+                    return {
+                        name: fileName,
+                        path: item.path,
+                        category: detectCategory(item.path),
+                        url: rawUrl,
+                        size: sizeKb
+                    };
+                });
+
+                // Save successful fetch to localStorage cache
+                localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), images: allImages }));
+
+                if (allImages.length === 0) {
+                    showStatus(`Connected to <strong>${username}/${repo}</strong>, but no <code>.png</code> files were found${cleanFolder ? ` in <code>${cleanFolder}/</code>` : ''}.`, 'warning');
+                }
+
+                updateCategoryCounts();
+                renderGallery();
+            } catch (err) {
+                console.warn('GitHub Fetch Notice:', err.message);
+                showStatus(err.message, 'error');
+                allImages = [];
+                updateCategoryCounts();
+                renderGallery();
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        /**
+         * Update counts on category filter tabs
+         */
+        function updateCategoryCounts() {
+            const counts = {
+                All: allImages.length,
+                SexyBhabhi: allImages.filter(img => img.category === 'SexyBhabhi').length,
+                DeshiBhabhi: allImages.filter(img => img.category === 'DeshiBhabhi').length,
+                IndianBhabhi: allImages.filter(img => img.category === 'IndianBhabhi').length
+            };
+
+            Object.keys(counts).forEach(cat => {
+                const badge = document.getElementById(`count-${cat}`);
+                if (badge) badge.textContent = counts[cat];
+            });
+        }
+
+        /**
+         * Render filtered gallery cards
+         */
+        function renderGallery() {
+            galleryGrid.innerHTML = '';
+
+            const filtered = allImages.filter(img => {
+                const matchesCategory = activeCategory === 'All' || img.category === activeCategory;
+                const matchesSearch = img.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      img.path.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-2xl bg-slate-900 border border-slate-800/90 overflow-hidden shadow-lg hover:shadow-indigo-500/10 hover:border-slate-700 transition-all duration-300 flex flex-col';
+
+                // Category badge color styling
+                let badgeStyle = 'bg-slate-800/90 text-slate-300 border-slate-700';
+                if (img.category === 'Nature') badgeStyle = 'bg-emerald-950/90 text-emerald-300 border-emerald-700/50';
+                if (img.category === 'Architecture') badgeStyle = 'bg-sky-950/90 text-sky-300 border-sky-700/50';
+                if (img.category === 'Abstract') badgeStyle = 'bg-purple-950/90 text-purple-300 border-purple-700/50';
+
+                card.innerHTML = `
+                    <!-- Image Container with Transparent Checkerboard Pattern -->
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:12px_12px] bg-slate-950 cursor-pointer preview-trigger">
+                        <img src="${img.url}" alt="${img.name}" loading="lazy"
+                            onerror="this.src='https://placehold.co/600x450/0f172a/94a3b8?text=PNG+Preview+Unavailable'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <!-- Top Category Pill -->
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold backdrop-blur-md border ${badgeStyle}">
+                                ${img.category}
+                            </span>
+                        </div>
+
+                        <!-- Hover Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                            <p class="text-xs font-mono text-indigo-300 truncate mb-0.5">${img.path}</p>
+                            <div class="flex items-center justify-between text-xs text-slate-300">
+                                <span>Click to preview</span>
+                                <span class="px-2 py-0.5 rounded bg-white/10 backdrop-blur-sm">${img.size}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Info & Download Action -->
+                    <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-semibold text-white truncate" title="${img.name}">${img.name}</h3>
+                            <p class="text-xs text-slate-400 truncate mt-0.5">${img.path}</p>
+                        </div>
+
+                        <button type="button" class="download-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-500 transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Download PNG</span>
+                        </button>
+                    </div>
+                `;
+
+                // Attach Lightbox Preview listener
+                const previewTrigger = card.querySelector('.preview-trigger');
+                previewTrigger.addEventListener('click', () => openLightbox(img));
+
+                // Attach Direct Blob Download listener
+                const downloadBtn = card.querySelector('.download-btn');
+                downloadBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    downloadPngFile(img.url, img.name, downloadBtn);
+                });
+
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * Fetch image as Blob and trigger direct browser download
+         */
+        async function downloadPngFile(url, filename, buttonEl = null) {
+            const originalHtml = buttonEl ? buttonEl.innerHTML : null;
+            if (buttonEl) {
+                buttonEl.disabled = true;
+                buttonEl.innerHTML = `
+                    <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span>Downloading...</span>
+                `;
+            }
+
+            showToast(`Preparing ${filename}...`);
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = filename.endsWith('.png') ? filename : `${filename}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Clean up object URL
+                setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
+                showToast(`Downloaded ${filename}`);
+            } catch (error) {
+                console.error('Blob download fallback:', error);
+                // Fallback if CORS blocks blob fetch on certain external URLs
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`Opened ${filename} for download`);
+            } finally {
+                if (buttonEl && originalHtml) {
+                    buttonEl.disabled = false;
+                    buttonEl.innerHTML = originalHtml;
+                }
+            }
+        }
+
+        /**
+         * Lightbox Modal Controls
+         */
+        function openLightbox(img) {
+            currentModalImage = img;
+            modalImage.src = img.url;
+            modalFileName.textContent = img.name;
+            modalFilePath.textContent = img.path;
+            modalCategoryBadge.textContent = img.category;
+            modalRawLink.href = img.url;
+
+            lightboxModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            currentModalImage = null;
+        }
+
+        closeModalBtn.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        modalDownloadBtn.addEventListener('click', () => {
+            if (currentModalImage) {
+                downloadPngFile(currentModalImage.url, currentModalImage.name, modalDownloadBtn);
+            }
+        });
+
+        /**
+         * UI Helpers: Loading, Status Messages, Toast
+         */
+        function showLoading(isLoading) {
+            if (isLoading) {
+                loadingGrid.classList.remove('hidden');
+                galleryGrid.classList.add('hidden');
+                emptyState.classList.add('hidden');
+            } else {
+                loadingGrid.classList.add('hidden');
+                galleryGrid.classList.remove('hidden');
+            }
+        }
+
+        function showStatus(htmlMessage, type = 'info') {
+            statusMessage.innerHTML = htmlMessage;
+            statusMessage.classList.remove('hidden', 'bg-red-950/60', 'border-red-800', 'text-red-200', 'bg-amber-950/60', 'border-amber-800', 'text-amber-200');
+
+            if (type === 'error') {
+                statusMessage.classList.add('bg-red-950/60', 'border-red-800', 'text-red-200');
+            } else if (type === 'warning') {
+                statusMessage.classList.add('bg-amber-950/60', 'border-amber-800', 'text-amber-200');
+            }
+        }
+
+        function hideStatus() {
+            statusMessage.classList.add('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * Event Listeners
+         */
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Reset active styles
+                categoryTabs.forEach(t => {
+                    t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    t.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+
+                // Apply active styles
+                tab.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+                activeCategory = tab.getAttribute('data-category');
+                renderGallery();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
+        /**
+         * Automatically detect GitHub Username & Repository Name when hosted on GitHub Pages
+         * (e.g., https://username.github.io/repo-name/)
+         */
+        function autoDetectRepoFromUrl() {
+            const host = window.location.hostname.toLowerCase();
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+
+            if (host.endsWith('.github.io')) {
+                const username = host.replace('.github.io', '');
+                // If hosted at username.github.io/repo-name/, repo is pathParts[0]; otherwise username.github.io
+                const repo = pathParts.length > 0 ? pathParts[0] : `${username}.github.io`;
+                return { username, repo };
+            }
+            return null;
+        }
+
+        // Auto-load PNGs from the current GitHub Pages repository on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const detected = autoDetectRepoFromUrl();
+            if (detected) {
+                fetchGitHubPngs(detected.username, detected.repo, 'main');
+            } else {
+                updateCategoryCounts();
+                renderGallery();
+            }
+        });
+    </script>
+</body>
+</html>
