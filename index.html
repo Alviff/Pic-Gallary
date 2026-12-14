@@ -719,9 +719,27 @@
             return null;
         }
 
-        // Directly fetch PNGs from Alviff/Pic-Gallary on load (works on Vercel & custom domains)
+     // Direct Image List (Zero GitHub API Rate Limit)
         window.addEventListener('DOMContentLoaded', () => {
-            fetchGitHubPngs('Alviff', 'Pic-Gallary', 'main');
+            allImages = [
+                {
+                    name: 'Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
+                    path: 'folder1/Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
+                    category: 'DeshiBhabhi', // এখানে আপনার ট্যাবের নাম (data-category) বসাবেন
+                    url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/folder1/Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
+                    size: 'PNG'
+                },
+                {
+                    name: 'photo2.png',
+                    path: 'folder2/photo2.png',
+                    category: 'Architecture', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/folder2/photo2.png',
+                    size: 'PNG'
+                }
+            ];
+
+            updateCategoryCounts();
+            renderGallery();
         });
     </script>
 </body>
