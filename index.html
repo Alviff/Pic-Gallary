@@ -719,15 +719,9 @@
             return null;
         }
 
-        // Auto-load PNGs from the current GitHub Pages repository on load
+        // Directly fetch PNGs from Alviff/Pic-Gallary on load (works on Vercel & custom domains)
         window.addEventListener('DOMContentLoaded', () => {
-            const detected = autoDetectRepoFromUrl();
-            if (detected) {
-                fetchGitHubPngs(detected.username, detected.repo, 'main');
-            } else {
-                updateCategoryCounts();
-                renderGallery();
-            }
+            fetchGitHubPngs('Alviff', 'Pic-Gallary', 'main');
         });
     </script>
 </body>
