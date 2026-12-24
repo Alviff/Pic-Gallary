@@ -34,13 +34,13 @@
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
-    <!-- Top Navigation & Repository Configuration Bar -->
+    <!-- Top Navigation Bar (Load Demo & Git Repo Input Form removed) -->
     <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 
-                <!-- Brand Title -->
-                <div class="flex items-center justify-between">
+                <!-- Brand Title + Page Switcher -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,133 +53,148 @@
                         </div>
                     </div>
 
-                    <!-- Demo Mode Badge / Toggle -->
-                    <button id="loadDemoBtn" type="button" class="lg:hidden text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-400 border border-slate-700 transition">
-                        Load Demo
-                    </button>
+                    <!-- Page Switcher (Photos / Videos) -->
+                    <nav class="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800" aria-label="Pages">
+                        <button type="button" id="navPhotosBtn" data-page="photos"
+                            class="page-nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">
+                            Photos
+                        </button>
+                        <button type="button" id="navVideosBtn" data-page="videos"
+                            class="page-nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+                            Videos
+                        </button>
+                    </nav>
                 </div>
-
-                <!-- GitHub Repo Inputs Form -->
-                <form id="repoForm" class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-2.5 w-full lg:w-auto">
-                    <div class="relative">
-                        <input type="text" id="ghUser" placeholder="GitHub Username" required
-                            class="w-full lg:w-40 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    </div>
-                    <div class="relative">
-                        <input type="text" id="ghRepo" placeholder="Repository Name" required
-                            class="w-full lg:w-44 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    </div>
-                    <div class="relative">
-                        <input type="text" id="ghBranch" placeholder="Branch (e.g. main)" value="main"
-                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    </div>
-                    <div class="relative">
-                        <input type="text" id="ghPath" placeholder="Folder (optional)"
-                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    </div>
-                    <div class="relative">
-                        <input type="password" id="ghToken" placeholder="Token (optional)" title="Optional GitHub Personal Access Token to increase rate limit from 60 to 5,000 req/hr"
-                            class="w-full lg:w-32 px-3.5 py-2 text-sm bg-slate-800/80 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    </div>
-                    <div class="flex items-center gap-2 sm:col-span-2 lg:col-span-1">
-                        <button type="submit" id="fetchBtn"
-                            class="flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-                            </svg>
-                            <span>Fetch PNGs</span>
-                        </button>
-                        <button type="button" id="loadDemoBtnDesktop" title="Load Sample Demo Gallery"
-                            class="hidden lg:inline-flex px-3 py-2 text-sm font-medium rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-                            Demo
-                        </button>
-                    </div>
-                </form>
             </div>
         </div>
     </header>
 
+    <!-- News / Announcement Banner (GitHub repo pic + custom text + small close button) -->
+    <div id="newsBanner" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+        <div class="relative flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3.5 pr-11 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/70 border border-indigo-500/30 shadow-lg">
+            <img id="bannerImage" src="" alt="Banner"
+                class="hidden w-full sm:w-28 h-20 object-cover rounded-xl border border-slate-700/80 shrink-0">
+            <div class="min-w-0 flex-1">
+                <p id="bannerText" class="text-xs sm:text-sm font-medium text-slate-100 break-words"></p>
+            </div>
+            <button type="button" id="closeBannerBtn" title="Close banner" aria-label="Close banner"
+                class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center text-xs transition">
+                ✕
+            </button>
+        </div>
+    </div>
+
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-        <!-- Category Filter Tabs & Search -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <!-- Category Tabs -->
-            <div id="categoryTabs" class="flex flex-wrap items-center gap-2" role="tablist">
-                <button data-category="All" class="cat-tab active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition">
-                    All <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-white/20" id="count-All">0</span>
-                </button>
-                <button data-category="SexyBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    SexyBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-SexyBhabhi">0</span>
-                </button>
-                <button data-category="DeshiBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    DeshiBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-DeshiBhabhi">0</span>
-                </button>
-                <button data-category="IndianBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
-                    IndianBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-IndianBhabhi">0</span>
-                </button>
-            </div>
+        <!-- PHOTOS PAGE (Existing code untouched) -->
+        <section id="photosPage">
+            <!-- Category Filter Tabs & Search -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <!-- Category Tabs -->
+                <div id="categoryTabs" class="flex flex-wrap items-center gap-2" role="tablist">
+                    <button data-category="All" class="cat-tab active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition">
+                        All <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-white/20" id="count-All">0</span>
+                    </button>
+                    <button data-category="SexyBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                        SexyBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-SexyBhabhi">0</span>
+                    </button>
+                    <button data-category="DeshiBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                        DeshiBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-DeshiBhabhi">0</span>
+                    </button>
+                    <button data-category="IndianBhabhi" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition">
+                        IndianBhabhi <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400" id="count-IndianBhabhi">0</span>
+                    </button>
+                </div>
 
-            <!-- Filename Search Input -->
-            <div class="relative w-full sm:w-64">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input type="text" id="searchInput" placeholder="Filter by filename..."
-                    class="w-full pl-10 pr-4 py-2 text-sm bg-slate-900 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-            </div>
-        </div>
-
-        <!-- Status / Error / Loading Container -->
-        <div id="statusMessage" class="hidden mb-6 p-4 rounded-2xl border text-sm"></div>
-
-        <!-- Loading Skeleton Grid -->
-        <div id="loadingGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
-                <div class="h-56 bg-slate-800"></div>
-                <div class="p-4 space-y-3">
-                    <div class="h-4 bg-slate-800 rounded w-3/4"></div>
-                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                <!-- Filename Search Input -->
+                <div class="relative w-full sm:w-64">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Filter by filename..."
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-900 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                 </div>
             </div>
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
-                <div class="h-56 bg-slate-800"></div>
-                <div class="p-4 space-y-3">
-                    <div class="h-4 bg-slate-800 rounded w-2/3"></div>
-                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
-                </div>
-            </div>
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden sm:block">
-                <div class="h-56 bg-slate-800"></div>
-                <div class="p-4 space-y-3">
-                    <div class="h-4 bg-slate-800 rounded w-1/2"></div>
-                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
-                </div>
-            </div>
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden lg:block">
-                <div class="h-56 bg-slate-800"></div>
-                <div class="p-4 space-y-3">
-                    <div class="h-4 bg-slate-800 rounded w-4/5"></div>
-                    <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Responsive Masonry / Grid Gallery -->
-        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Cards dynamically injected via JavaScript -->
-        </div>
+            <!-- Status / Error / Loading Container -->
+            <div id="statusMessage" class="hidden mb-6 p-4 rounded-2xl border text-sm"></div>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden py-16 text-center">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
+            <!-- Loading Skeleton Grid -->
+            <div id="loadingGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
+                    <div class="h-56 bg-slate-800"></div>
+                    <div class="p-4 space-y-3">
+                        <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+                        <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse">
+                    <div class="h-56 bg-slate-800"></div>
+                    <div class="p-4 space-y-3">
+                        <div class="h-4 bg-slate-800 rounded w-2/3"></div>
+                        <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden sm:block">
+                    <div class="h-56 bg-slate-800"></div>
+                    <div class="p-4 space-y-3">
+                        <div class="h-4 bg-slate-800 rounded w-1/2"></div>
+                        <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden animate-pulse hidden lg:block">
+                    <div class="h-56 bg-slate-800"></div>
+                    <div class="p-4 space-y-3">
+                        <div class="h-4 bg-slate-800 rounded w-4/5"></div>
+                        <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+                    </div>
+                </div>
             </div>
-            <h3 class="text-lg font-semibold text-white mb-1">No PNG images found</h3>
-            <p class="text-sm text-slate-400 max-w-md mx-auto">No <code class="text-indigo-400">.png</code> files matched the selected category or repository path. Try switching to "All" or check your repository settings.</p>
-        </div>
+
+            <!-- Responsive Masonry / Grid Gallery -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cards dynamically injected via JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-16 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-1">No PNG images found</h3>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">No <code class="text-indigo-400">.png</code> files matched the selected category or repository path. Try switching to "All" or check your repository settings.</p>
+            </div>
+        </section>
+
+        <!-- VIDEOS PAGE (Only videos) -->
+        <section id="videosPage" class="hidden space-y-6">
+            <!-- Add Video by YouTube Video ID -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                <h2 class="text-sm sm:text-base font-semibold text-white mb-3">Add YouTube Video</h2>
+                <form id="addVideoForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="ytVideoIdInput" placeholder="YouTube Video ID (e.g. dQw4w9WgXcQ)" required
+                        class="px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <input type="text" id="ytVideoTitleInput" placeholder="Title (optional)"
+                        class="px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <button type="submit"
+                        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                        Add Video
+                    </button>
+                </form>
+            </div>
+
+            <!-- Video Grid -->
+            <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Video Empty State -->
+            <div id="videoEmptyState" class="hidden py-16 text-center">
+                <h3 class="text-lg font-semibold text-white mb-1">No videos added yet</h3>
+                <p class="text-sm text-slate-400">Add a YouTube Video ID above to show videos here.</p>
+            </div>
+        </section>
     </main>
 
     <!-- Lightbox Modal Preview -->
@@ -295,6 +310,38 @@
 
     <script>
         /**
+         * News Banner Config (GitHub repo pic + custom text)
+         */
+        const bannerConfig = {
+            imageUrl: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/deshibhabhi/Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
+            text: 'New gallery updates & videos live! Switch between Photos and Videos tabs.'
+        };
+
+        function initBanner() {
+            const banner = document.getElementById('newsBanner');
+            const imgEl = document.getElementById('bannerImage');
+            const textEl = document.getElementById('bannerText');
+            const closeBtn = document.getElementById('closeBannerBtn');
+
+            if (!bannerConfig.text && !bannerConfig.imageUrl) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            if (bannerConfig.imageUrl) {
+                imgEl.src = bannerConfig.imageUrl;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+            textEl.textContent = bannerConfig.text || '';
+
+            closeBtn.addEventListener('click', () => {
+                banner.classList.add('hidden');
+            });
+        }
+
+        /**
          * Application State
          */
         let allImages = [];
@@ -304,6 +351,51 @@
         let editingLinkImage = null;
 
         const SOCIAL_STORAGE_KEY = 'gh_png_social_links_v1';
+        const VIDEOS_STORAGE_KEY = 'gh_png_yt_videos_v1';
+
+        // Permanent photo social links (code-level defaults)
+        const PERMANENT_PHOTO_LINKS = {
+            'deshibhabhi/Gemini_Generated_Image_y0dzofy0dzofy0dz.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'sexybhabhi/Daimler007_pindown.io_1796444057.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'sexybhabhi/fhge.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'deshibhabhi/87XR.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'indianbhabhi/indian.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'sexybhabhi//hfghf.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            },
+            'sexybhabhi//Whats.png': {
+                youtube: '',
+                instagram: '',
+                pinterest: ''
+            }
+        };
+
+        // Permanent YouTube videos (code-level defaults)
+        const PERMANENT_VIDEOS = [
+            // { id: 'YOUR_YOUTUBE_VIDEO_ID', title: 'Video Title' }
+        ];
 
         function getSavedSocialLinks() {
             try {
@@ -314,11 +406,12 @@
         }
 
         function getImageLinks(img) {
+            const permanent = PERMANENT_PHOTO_LINKS[img.path] || {};
             const saved = getSavedSocialLinks()[img.path] || {};
             return {
-                youtube: (img.youtube || saved.youtube || '').trim(),
-                instagram: (img.instagram || saved.instagram || '').trim(),
-                pinterest: (img.pinterest || saved.pinterest || '').trim(),
+                youtube: (img.youtube || saved.youtube || permanent.youtube || '').trim(),
+                instagram: (img.instagram || saved.instagram || permanent.instagram || '').trim(),
+                pinterest: (img.pinterest || saved.pinterest || permanent.pinterest || '').trim(),
             };
         }
 
@@ -371,6 +464,113 @@
         }
 
         /**
+         * Videos Page State & Helpers (YouTube Video ID only)
+         */
+        let allVideos = [];
+
+        function loadVideos() {
+            try {
+                const raw = localStorage.getItem(VIDEOS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                const savedVideos = Array.isArray(parsed) ? parsed : [];
+                const merged = [];
+                const seen = new Set();
+
+                [...PERMANENT_VIDEOS, ...savedVideos].forEach(vid => {
+                    if (!vid || !vid.id) return;
+                    const id = extractYouTubeId(vid.id);
+                    if (!id || seen.has(id)) return;
+                    seen.add(id);
+                    merged.push({ id, title: (vid.title || '').trim() || id });
+                });
+
+                return merged;
+            } catch (_) {
+                return PERMANENT_VIDEOS.map(vid => ({
+                    id: extractYouTubeId(vid.id),
+                    title: (vid.title || '').trim() || vid.id
+                })).filter(vid => vid.id);
+            }
+        }
+
+        function saveVideos(videos) {
+            localStorage.setItem(VIDEOS_STORAGE_KEY, JSON.stringify(videos));
+        }
+
+        function extractYouTubeId(input) {
+            const s = (input || '').trim();
+            if (!s) return '';
+            const match = s.match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            return match ? match[1] : s;
+        }
+
+        function renderVideos() {
+            const videoGrid = document.getElementById('videoGrid');
+            const videoEmptyState = document.getElementById('videoEmptyState');
+            if (!videoGrid || !videoEmptyState) return;
+
+            videoGrid.innerHTML = '';
+            if (!allVideos.length) {
+                videoEmptyState.classList.remove('hidden');
+                return;
+            }
+            videoEmptyState.classList.add('hidden');
+
+            allVideos.forEach((vid, idx) => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-lg flex flex-col';
+                card.innerHTML = `
+                    <div class="relative aspect-video w-full bg-slate-950">
+                        <iframe class="w-full h-full"
+                            src="https://www.youtube.com/embed/${encodeURIComponent(vid.id)}"
+                            title="${vid.title || vid.id}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-semibold text-white truncate">${vid.title || vid.id}</h3>
+                            <p class="text-xs font-mono text-slate-400 truncate">ID: ${vid.id}</p>
+                        </div>
+                        <button type="button" data-idx="${idx}" class="remove-video-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-red-950 text-slate-300 hover:text-red-300 border border-slate-700 transition shrink-0">
+                            Remove
+                        </button>
+                    </div>
+                `;
+                card.querySelector('.remove-video-btn').addEventListener('click', () => {
+                    allVideos.splice(idx, 1);
+                    saveVideos(allVideos);
+                    renderVideos();
+                    showToast('Video removed');
+                });
+                videoGrid.appendChild(card);
+            });
+        }
+
+        function switchPage(page) {
+            const photosPage = document.getElementById('photosPage');
+            const videosPage = document.getElementById('videosPage');
+            const navButtons = document.querySelectorAll('.page-nav-btn');
+
+            navButtons.forEach(btn => {
+                const isActive = btn.getAttribute('data-page') === page;
+                btn.classList.toggle('bg-indigo-600', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-slate-300', !isActive);
+            });
+
+            if (page === 'videos') {
+                photosPage.classList.add('hidden');
+                videosPage.classList.remove('hidden');
+                renderVideos();
+            } else {
+                videosPage.classList.add('hidden');
+                photosPage.classList.remove('hidden');
+            }
+        }
+
+        /**
          * DOM Elements
          */
         const galleryGrid = document.getElementById('galleryGrid');
@@ -416,145 +616,9 @@
             if (lower.includes('indianBhabhi') || lower.includes('pattern') || lower.includes('gradient') || lower.includes('geometry') || lower.includes('art')) {
                 return 'IndianBhabhi';
             }
-            // Default fallback category if no keyword matches
             const fallbacks = ['SexyBhabhi', 'DeshiBhabhi', 'IndianBhabhi'];
             const hash = filePath.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
             return fallbacks[hash % fallbacks.length];
-        }
-
-        /**
-         * Fetch .png files recursively from a GitHub Repository with caching, PAT support, and fallback
-         */
-        async function fetchGitHubPngs(username, repo, branch = 'main', folderPath = '', token = '') {
-            showLoading(true);
-            hideStatus();
-
-            try {
-                // Clean folderPath (remove leading/trailing slashes)
-                const cleanFolder = folderPath.replace(/^\/+|\/+$/g, '');
-                const cacheKey = `gh_png_cache_${username}_${repo}_${branch}_${cleanFolder}`.toLowerCase();
-
-                // Check localStorage cache (valid for 10 minutes) to avoid redundant API hits
-                const cachedRaw = localStorage.getItem(cacheKey);
-                if (cachedRaw) {
-                    try {
-                        const cached = JSON.parse(cachedRaw);
-                        if (Date.now() - cached.timestamp < 10 * 60 * 1000 && Array.isArray(cached.images)) {
-                            allImages = cached.images;
-                            updateCategoryCounts();
-                            renderGallery();
-                            showLoading(false);
-                            showToast('Loaded from local cache to save API quota');
-                            return;
-                        }
-                    } catch (_) {
-                        localStorage.removeItem(cacheKey);
-                    }
-                }
-
-                const headers = {
-                    'Accept': 'application/vnd.github.v3+json'
-                };
-                if (token) {
-                    headers['Authorization'] = `Bearer ${token}`;
-                }
-
-                // Primary: Use Git Trees API with recursive=1 to find all .png files across subfolders
-                const treeUrl = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-                let response = await fetch(treeUrl, { headers });
-
-                // Fallback: If Trees API fails or rate-limits, try Contents API for root/specified folder
-                if (!response.ok && (response.status === 403 || response.status === 429)) {
-                    const contentsPath = cleanFolder ? `/${cleanFolder.split('/').map(encodeURIComponent).join('/')}` : '';
-                    const contentsUrl = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/contents${contentsPath}?ref=${encodeURIComponent(branch)}`;
-                    const fallbackRes = await fetch(contentsUrl, { headers });
-
-                    if (fallbackRes.ok) {
-                        const items = await fallbackRes.json();
-                        if (Array.isArray(items)) {
-                            allImages = items
-                                .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.png'))
-                                .map(item => ({
-                                    name: item.name,
-                                    path: item.path,
-                                    category: detectCategory(item.path),
-                                    url: item.download_url,
-                                    size: item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'PNG'
-                                }));
-
-                            localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), images: allImages }));
-                            updateCategoryCounts();
-                            renderGallery();
-                            return;
-                        }
-                    }
-
-                    // Format exact reset time from GitHub headers if still rate-limited
-                    const resetEpoch = response.headers.get('X-RateLimit-Reset');
-                    let resetMsg = 'Please wait a few minutes';
-                    if (resetEpoch) {
-                        const resetDate = new Date(parseInt(resetEpoch, 10) * 1000);
-                        resetMsg = `Quota resets at <strong>${resetDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>`;
-                    }
-                    throw new Error(`GitHub API unauthenticated rate limit (60 req/hr) reached for your IP. ${resetMsg}, or provide a GitHub Personal Access Token.`);
-                }
-
-                if (!response.ok) {
-                    if (response.status === 404) {
-                        throw new Error(`Repository "${username}/${repo}" or branch "${branch}" was not found. Make sure the repository is public.`);
-                    } else {
-                        throw new Error(`GitHub API Error (${response.status}): Unable to fetch repository contents.`);
-                    }
-                }
-
-                const data = await response.json();
-
-                if (!data.tree || !Array.isArray(data.tree)) {
-                    throw new Error('Unexpected response structure from GitHub.');
-                }
-
-                // Filter only blob items ending in .png (case-insensitive)
-                const pngItems = data.tree.filter(item => {
-                    if (item.type !== 'blob') return false;
-                    if (!item.path.toLowerCase().endsWith('.png')) return false;
-                    if (cleanFolder && !item.path.startsWith(cleanFolder + '/')) return false;
-                    return true;
-                });
-
-                // Map to gallery item objects using raw.githubusercontent.com
-                allImages = pngItems.map(item => {
-                    const fileName = item.path.split('/').pop();
-                    const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
-                    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${encodedPath}`;
-                    const sizeKb = item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'PNG';
-
-                    return {
-                        name: fileName,
-                        path: item.path,
-                        category: detectCategory(item.path),
-                        url: rawUrl,
-                        size: sizeKb
-                    };
-                });
-
-                // Save successful fetch to localStorage cache
-                localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), images: allImages }));
-
-                if (allImages.length === 0) {
-                    showStatus(`Connected to <strong>${username}/${repo}</strong>, but no <code>.png</code> files were found${cleanFolder ? ` in <code>${cleanFolder}/</code>` : ''}.`, 'warning');
-                }
-
-                updateCategoryCounts();
-                renderGallery();
-            } catch (err) {
-                console.warn('GitHub Fetch Notice:', err.message);
-                showStatus(err.message, 'error');
-                allImages = [];
-                updateCategoryCounts();
-                renderGallery();
-            } finally {
-                showLoading(false);
-            }
         }
 
         /**
@@ -598,7 +662,6 @@
                 const card = document.createElement('div');
                 card.className = 'group relative rounded-2xl bg-slate-900 border border-slate-800/90 overflow-hidden shadow-lg hover:shadow-indigo-500/10 hover:border-slate-700 transition-all duration-300 flex flex-col';
 
-                // Category badge color styling
                 let badgeStyle = 'bg-slate-800/90 text-slate-300 border-slate-700';
                 if (img.category === 'SexyBhabhi') badgeStyle = 'bg-emerald-950/90 text-emerald-300 border-emerald-700/50';
                 if (img.category === 'DeshiBhabhi') badgeStyle = 'bg-sky-950/90 text-sky-300 border-sky-700/50';
@@ -654,18 +717,15 @@
                     </div>
                 `;
 
-                // Attach Lightbox Preview listener
                 const previewTrigger = card.querySelector('.preview-trigger');
                 previewTrigger.addEventListener('click', () => openLightbox(img));
 
-                // Attach Add/Edit Social Links listener
                 const editLinksBtn = card.querySelector('.edit-links-btn');
                 editLinksBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     openLinksModal(img);
                 });
 
-                // Attach Direct Blob Download listener
                 const downloadBtn = card.querySelector('.download-btn');
                 downloadBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -707,12 +767,10 @@
                 link.click();
                 document.body.removeChild(link);
 
-                // Clean up object URL
                 setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
                 showToast(`Downloaded ${filename}`);
             } catch (error) {
                 console.error('Blob download fallback:', error);
-                // Fallback if CORS blocks blob fetch on certain external URLs
                 const link = document.createElement('a');
                 link.href = url;
                 link.download = filename;
@@ -867,15 +925,37 @@
         /**
          * Event Listeners
          */
+        document.querySelectorAll('.page-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchPage(btn.getAttribute('data-page'));
+            });
+        });
+
+        document.getElementById('addVideoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const idInput = document.getElementById('ytVideoIdInput');
+            const titleInput = document.getElementById('ytVideoTitleInput');
+            const id = extractYouTubeId(idInput.value);
+            if (!id) return;
+
+            allVideos.unshift({
+                id,
+                title: (titleInput.value || '').trim() || id,
+            });
+            saveVideos(allVideos);
+            renderVideos();
+            idInput.value = '';
+            titleInput.value = '';
+            showToast('Video added');
+        });
+
         categoryTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                // Reset active styles
                 categoryTabs.forEach(t => {
                     t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
                     t.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
                 });
 
-                // Apply active styles
                 tab.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
                 tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
 
@@ -889,24 +969,7 @@
             renderGallery();
         });
 
-        /**
-         * Automatically detect GitHub Username & Repository Name when hosted on GitHub Pages
-         * (e.g., https://username.github.io/repo-name/)
-         */
-        function autoDetectRepoFromUrl() {
-            const host = window.location.hostname.toLowerCase();
-            const pathParts = window.location.pathname.split('/').filter(Boolean);
-
-            if (host.endsWith('.github.io')) {
-                const username = host.replace('.github.io', '');
-                // If hosted at username.github.io/repo-name/, repo is pathParts[0]; otherwise username.github.io
-                const repo = pathParts.length > 0 ? pathParts[0] : `${username}.github.io`;
-                return { username, repo };
-            }
-            return null;
-        }
-
-     // Direct Image List (Zero GitHub API Rate Limit)
+        // Direct Image List (Zero GitHub API Rate Limit)
         window.addEventListener('DOMContentLoaded', () => {
             allImages = [
                 {
@@ -981,6 +1044,8 @@
                 },
             ];
 
+            initBanner();
+            allVideos = loadVideos();
             updateCategoryCounts();
             renderGallery();
         });
