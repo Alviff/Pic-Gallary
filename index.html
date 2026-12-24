@@ -99,23 +99,6 @@
         </div>
     </header>
 
-                    <!-- Brand Title -->
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/20">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">GitHub PNG Vault</h1>
-                            <p class="text-xs text-slate-400">Direct Repository PNG Viewer & Downloader</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
@@ -227,10 +210,14 @@
 
             <!-- Modal Footer -->
             <div class="px-5 py-4 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="text-xs text-slate-400 truncate">
-                    Path: <span id="modalFilePath" class="text-slate-300 font-mono">path/to/file.png</span>
+                <div class="flex flex-col gap-2 min-w-0">
+                    <div class="text-xs text-slate-400 truncate">
+                        Path: <span id="modalFilePath" class="text-slate-300 font-mono">path/to/file.png</span>
+                    </div>
+                    <!-- Social Links in Lightbox -->
+                    <div id="modalSocialLinks" class="flex flex-wrap items-center gap-2"></div>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 shrink-0">
                     <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer"
                         class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                         Open Raw URL
@@ -244,6 +231,53 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Social Links Edit Modal (localStorage-backed per photo) -->
+    <div id="linksModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+                <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-white">Add / Edit Links</h3>
+                    <p id="linksModalFile" class="text-xs text-slate-400 truncate mt-0.5">filename.png</p>
+                </div>
+                <button id="closeLinksModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close links modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="linksForm" class="p-5 space-y-4">
+                <div>
+                    <label for="ytLinkInput" class="block text-xs font-medium text-red-400 mb-1.5">YouTube Link</label>
+                    <input type="url" id="ytLinkInput" placeholder="https://youtube.com/watch?v=..."
+                        class="w-full px-3.5 py-2 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 transition">
+                </div>
+                <div>
+                    <label for="igLinkInput" class="block text-xs font-medium text-pink-400 mb-1.5">Instagram Link</label>
+                    <input type="url" id="igLinkInput" placeholder="https://instagram.com/p/..."
+                        class="w-full px-3.5 py-2 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-pink-500 transition">
+                </div>
+                <div>
+                    <label for="pinLinkInput" class="block text-xs font-medium text-rose-400 mb-1.5">Pinterest Link</label>
+                    <input type="url" id="pinLinkInput" placeholder="https://pinterest.com/pin/..."
+                        class="w-full px-3.5 py-2 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
+                </div>
+                <div class="flex items-center justify-between pt-2 gap-2">
+                    <button type="button" id="clearLinksBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-red-950/70 text-slate-300 hover:text-red-300 border border-slate-700 transition">
+                        Clear Links
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="cancelLinksBtn" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                            Save Links
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -267,6 +301,74 @@
         let activeCategory = 'All';
         let searchQuery = '';
         let currentModalImage = null;
+        let editingLinkImage = null;
+
+        const SOCIAL_STORAGE_KEY = 'gh_png_social_links_v1';
+
+        function getSavedSocialLinks() {
+            try {
+                return JSON.parse(localStorage.getItem(SOCIAL_STORAGE_KEY) || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function getImageLinks(img) {
+            const saved = getSavedSocialLinks()[img.path] || {};
+            return {
+                youtube: (img.youtube || saved.youtube || '').trim(),
+                instagram: (img.instagram || saved.instagram || '').trim(),
+                pinterest: (img.pinterest || saved.pinterest || '').trim(),
+            };
+        }
+
+        function saveImageLinks(img, links) {
+            const all = getSavedSocialLinks();
+            const yt = (links.youtube || '').trim();
+            const ig = (links.instagram || '').trim();
+            const pin = (links.pinterest || '').trim();
+            if (!yt && !ig && !pin) {
+                delete all[img.path];
+            } else {
+                all[img.path] = { youtube: yt, instagram: ig, pinterest: pin };
+            }
+            localStorage.setItem(SOCIAL_STORAGE_KEY, JSON.stringify(all));
+            img.youtube = yt;
+            img.instagram = ig;
+            img.pinterest = pin;
+        }
+
+        function buildSocialButtonsHtml(links, compact = false) {
+            const items = [
+                {
+                    key: 'youtube',
+                    label: 'YT',
+                    url: links.youtube,
+                    cls: 'bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border-red-800/60',
+                },
+                {
+                    key: 'instagram',
+                    label: 'Insta',
+                    url: links.instagram,
+                    cls: 'bg-pink-950/70 hover:bg-pink-600 text-pink-300 hover:text-white border-pink-800/60',
+                },
+                {
+                    key: 'pinterest',
+                    label: 'Pin',
+                    url: links.pinterest,
+                    cls: 'bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white border-rose-800/60',
+                },
+            ];
+            return items
+                .filter(item => item.url)
+                .map(item => `
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                        class="${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'} rounded-lg font-medium border transition ${item.cls}">
+                        ${item.label}
+                    </a>
+                `)
+                .join('');
+        }
 
         /**
          * DOM Elements
@@ -284,9 +386,21 @@
         const modalFileName = document.getElementById('modalFileName');
         const modalFilePath = document.getElementById('modalFilePath');
         const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+        const modalSocialLinks = document.getElementById('modalSocialLinks');
         const modalDownloadBtn = document.getElementById('modalDownloadBtn');
         const modalRawLink = document.getElementById('modalRawLink');
         const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Links Modal Elements
+        const linksModal = document.getElementById('linksModal');
+        const linksModalFile = document.getElementById('linksModalFile');
+        const linksForm = document.getElementById('linksForm');
+        const ytLinkInput = document.getElementById('ytLinkInput');
+        const igLinkInput = document.getElementById('igLinkInput');
+        const pinLinkInput = document.getElementById('pinLinkInput');
+        const closeLinksModalBtn = document.getElementById('closeLinksModalBtn');
+        const cancelLinksBtn = document.getElementById('cancelLinksBtn');
+        const clearLinksBtn = document.getElementById('clearLinksBtn');
 
         /**
          * Detect category from file path or filename keywords
@@ -490,6 +604,9 @@
                 if (img.category === 'DeshiBhabhi') badgeStyle = 'bg-sky-950/90 text-sky-300 border-sky-700/50';
                 if (img.category === 'IndianBhabhi') badgeStyle = 'bg-purple-950/90 text-purple-300 border-purple-700/50';
 
+                const links = getImageLinks(img);
+                const socialHtml = buildSocialButtonsHtml(links, true);
+
                 card.innerHTML = `
                     <!-- Image Container with Transparent Checkerboard Pattern -->
                     <div class="relative aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:12px_12px] bg-slate-950 cursor-pointer preview-trigger">
@@ -521,6 +638,13 @@
                             <p class="text-xs text-slate-400 truncate mt-0.5">${img.path}</p>
                         </div>
 
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${socialHtml}
+                            <button type="button" class="edit-links-btn ml-auto px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                                + Links
+                            </button>
+                        </div>
+
                         <button type="button" class="download-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-500 transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
@@ -533,6 +657,13 @@
                 // Attach Lightbox Preview listener
                 const previewTrigger = card.querySelector('.preview-trigger');
                 previewTrigger.addEventListener('click', () => openLightbox(img));
+
+                // Attach Add/Edit Social Links listener
+                const editLinksBtn = card.querySelector('.edit-links-btn');
+                editLinksBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openLinksModal(img);
+                });
 
                 // Attach Direct Blob Download listener
                 const downloadBtn = card.querySelector('.download-btn');
@@ -599,6 +730,57 @@
         }
 
         /**
+         * Social Links Modal Controls
+         */
+        function openLinksModal(img) {
+            editingLinkImage = img;
+            const links = getImageLinks(img);
+            linksModalFile.textContent = img.name;
+            ytLinkInput.value = links.youtube;
+            igLinkInput.value = links.instagram;
+            pinLinkInput.value = links.pinterest;
+            linksModal.classList.remove('hidden');
+        }
+
+        function closeLinksModal() {
+            linksModal.classList.add('hidden');
+            editingLinkImage = null;
+        }
+
+        closeLinksModalBtn.addEventListener('click', closeLinksModal);
+        cancelLinksBtn.addEventListener('click', closeLinksModal);
+        linksModal.addEventListener('click', (e) => {
+            if (e.target === linksModal) closeLinksModal();
+        });
+
+        linksForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!editingLinkImage) return;
+            saveImageLinks(editingLinkImage, {
+                youtube: ytLinkInput.value,
+                instagram: igLinkInput.value,
+                pinterest: pinLinkInput.value,
+            });
+            closeLinksModal();
+            renderGallery();
+            if (currentModalImage && currentModalImage.path === editingLinkImage?.path) {
+                modalSocialLinks.innerHTML = buildSocialButtonsHtml(getImageLinks(currentModalImage), false);
+            }
+            showToast('Links saved');
+        });
+
+        clearLinksBtn.addEventListener('click', () => {
+            if (!editingLinkImage) return;
+            ytLinkInput.value = '';
+            igLinkInput.value = '';
+            pinLinkInput.value = '';
+            saveImageLinks(editingLinkImage, { youtube: '', instagram: '', pinterest: '' });
+            closeLinksModal();
+            renderGallery();
+            showToast('Links cleared');
+        });
+
+        /**
          * Lightbox Modal Controls
          */
         function openLightbox(img) {
@@ -608,6 +790,7 @@
             modalFilePath.textContent = img.path;
             modalCategoryBadge.textContent = img.category;
             modalRawLink.href = img.url;
+            modalSocialLinks.innerHTML = buildSocialButtonsHtml(getImageLinks(img), false);
 
             lightboxModal.classList.remove('hidden');
             document.body.classList.add('overflow-hidden');
@@ -624,8 +807,12 @@
             if (e.target === lightboxModal) closeLightbox();
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
-                closeLightbox();
+            if (e.key === 'Escape') {
+                if (!linksModal.classList.contains('hidden')) {
+                    closeLinksModal();
+                } else if (!lightboxModal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
             }
         });
 
@@ -725,61 +912,72 @@
                 {
                     name: 'Kiss or Slap ?',
                     path: 'deshibhabhi/Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
-                    category: 'DeshiBhabhi', // এখানে আপনার ট্যাবের নাম (data-category) বসাবেন
+                    category: 'DeshiBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/deshibhabhi/Gemini_Generated_Image_y0dzofy0dzofy0dz.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'Fuck Me in Doggy Style',
                     path: 'sexybhabhi/Daimler007_pindown.io_1796444057.png',
-                    category: 'SexyBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'SexyBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/sexybhabhi/Daimler007_pindown.io_1796444057.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'Fuck Me as you can ',
                     path: 'sexybhabhi/fhge.png',
-                    category: 'SexyBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'SexyBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/sexybhabhi/fhge.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'How You Want To Fuck ? Front or Back ? ',
                     path: 'deshibhabhi/87XR.png',
-                    category: 'DeshiBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'DeshiBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/deshibhabhi/87XR.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'How You Want To Fuck ? ',
                     path: 'indianbhabhi/indian.png',
-                    category: 'IndianiBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'IndianiBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/indianbhabhi/indian.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'How You Want To Fuck ? ',
                     path: 'sexybhabhi//hfghf.png',
-                    category: 'SexyBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'SexyBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/sexybhabhi//hfghf.png',
-                    size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
                 {
                     name: 'Front or Back ? ',
                     path: 'sexybhabhi//Whats.png',
-                    category: 'SexyBhabhi', // এখানে আপনার দ্বিতীয় ট্যাবের নাম বসাবেন
+                    category: 'SexyBhabhi',
                     url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/sexybhabhi//Whats.png',
-                    size: 'PNG'
-                },
-                {
-                 
-                 name: 'My Mom Leak pussy',
-                 path: 'deshibhabhi/faah.png',
-                 category: 'deshibhabhi',
-                 url: 'https://raw.githubusercontent.com/Alviff/Pic-Gallary/main/deshibhabhi//faah.png',
-                link: 'https://www.pinterest.com/your-link', // Pinterest, Instagram, YouTube, etc.
-                linkLabel: 'Pinterest', // Optional button text (defaults to 'Link')
-                size: 'PNG'
+                    size: 'PNG',
+                    youtube: '',
+                    instagram: '',
+                    pinterest: ''
                 },
             ];
 
